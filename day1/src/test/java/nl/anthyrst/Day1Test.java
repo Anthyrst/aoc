@@ -10,10 +10,12 @@ public class Day1Test {
     void testPartOne() {
         Day1 day1 = new Day1();
 
-        String test = day1.parse("test.txt");
+        var test = day1.parse("test.txt");
 
-        int result = day1.part_one(test);
+        var result = day1.part_one(test);
 
-        assertEquals(1, result);
+        int expected = 8;
+
+        assertEquals(expected, result);
     }
 }
