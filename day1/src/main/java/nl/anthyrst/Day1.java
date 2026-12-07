@@ -22,7 +22,7 @@ public class Day1 {
         return new ArrayList<>(text.lines().map(s -> Integer.parseInt(s)).toList());
     }
 
-    public int part_one(List<Integer> input) {
+    public int getSortedPosition (List<Integer> input, int position, boolean highToLow){
 
         Collections.sort(input);
 
@@ -44,12 +44,19 @@ public class Day1 {
 
         ArrayList<Map.Entry<Integer, List<Integer>>> mapEntries = new ArrayList<>(map.entrySet());
 
-        mapEntries.sort((a,b) -> Integer.compare(b.getValue().size(), a.getValue().size()));
+        if (highToLow)
+            mapEntries.sort((a,b) -> Integer.compare(b.getValue().size(), a.getValue().size()));
+        else
+            mapEntries.sort((a,b) -> Integer.compare(a.getValue().size(), b.getValue().size()));
+        return mapEntries.get(position).getKey();
+    }
+
+    public int part_one(List<Integer> input) {
 
         int answer = 1;
         int maxPositions = 3;
         for (int position = 0; position < maxPositions ; position++) {
-            int value = mapEntries.get(position).getKey();
+            int value = getSortedPosition(input, position, true);
             answer = answer*value;
         }
 
@@ -58,6 +65,15 @@ public class Day1 {
     }
 
     public int part_two(List<Integer> input) {
-        return 43;
+
+        int answerTwo = 1;
+        int maxPositions = 3;
+        for (int position = 0; position < maxPositions ; position++) {
+            int value = getSortedPosition(input, position, false);
+            answerTwo = answerTwo*value;
+        }
+
+        System.out.println(answerTwo);
+        return answerTwo;
     }
 }
