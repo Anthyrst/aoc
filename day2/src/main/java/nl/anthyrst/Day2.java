@@ -10,7 +10,7 @@ public class Day2 {
         Day2 day2 = new Day2();
 
         var input = parse("input.txt");
-        Map<String, Integer> map = new HashMap<>(CountWaypoints(input));
+        Map<String, Integer> map = new HashMap<>(PopulateLookUp(input));
         //Simple right??
         //Make a list/map of colours
 
@@ -35,70 +35,68 @@ public class Day2 {
         return text;
     }
 
-    public static int CountWaypoints(String input)
+    public static int CountWaypoints(Map<String, Integer> map, String route)
     {
-        var output = 0;
+        var waypointA = route.substring(0, 1);
+        var waypointB = route.substring(1,2);
         String waypoints = "roygbv";
 
+        var counter = -1;
+        boolean startCount = false;
 
+        for (int i = 0; i < waypoints.length(); i++)
+        {
+            var current = waypoints.substring(i, i+1);
 
+            if(waypointA.equals(current))
+            {
+                startCount = true;
+            }
 
-
-        return output;
+            if(startCount)
+            {
+                counter++;
+                if(waypointB.equals(current) || counter > 10) {
+                    startCount = false;
+                    return counter;
+                }
+            }
+            if (i == waypoints.length()-1)
+                i=-1;
+        }
+        return -1;
     }
 
-    public int LookupCount (String route)
-    {
-
-    }
-
-
-
-
-
-    public Map<String, Integer> MeasureRoutes (String input){
+    public static Map<String, Integer> PopulateLookUp(String input){
 
         Map<String, Integer> map = new HashMap<>();
-        var output = map;
 
         String colourRoute = "";
-        if (c + 1 < input.length())
-            return output;
 
-        for (int c = 0 ; c < input.length() ; c++)
+        var mapSize = 36;
+        for (int c = 0 ; c < mapSize ; c++)
         {
-            colourRoute = input.substring(c, c+2);
-        }
-        //lookup table check:
-        int distance =
-        map.put(colourRoute, 0);
+            if (c + 1 > input.length())
+                return map;
 
-        return output;
+            colourRoute = input.substring(c, c+2);
+            int distance = CountWaypoints(map, colourRoute);
+
+            //lookup table puttin'
+            map.put(colourRoute, distance);
+        }
+
+        return map;
     }
 
     public int part_one(String input) {
 
-        int answer = 1;
-        int maxPositions = 3;
-        for (int position = 0; position < maxPositions ; position++) {
-            int value = getSortedPosition(input, position, true);
-            answer = answer*value;
-        }
-
-        System.out.println(answer);
-        return answer;
+        return 0;
     }
 
     public int part_two(String input) {
 
-        int answerTwo = 1;
-        int maxPositions = 3;
-        for (int position = 0; position < maxPositions ; position++) {
-            int value = getSortedPosition(input, position, false);
-            answerTwo = answerTwo*value;
-        }
 
-        System.out.println(answerTwo);
-        return answerTwo;
+        return 0;
     }
 }

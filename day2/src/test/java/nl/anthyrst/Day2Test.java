@@ -2,9 +2,18 @@ package nl.anthyrst;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class Day2Test {
+
+    @Test
+    void testWaypointCounting() {
+        int distance = Day2.CountWaypoints(Map.of(), "or");
+
+        assertEquals(5, distance);
+    }
 
     @Test
     void testPartOne() {
