@@ -10,7 +10,7 @@ public class Day2Test {
 
     @Test
     void testWaypointCounting() {
-        int distance = Day2.CountWaypoints(Map.of(), "or");
+        int distance = Day2.CountWaypoints("or");
 
         assertEquals(5, distance);
     }
@@ -19,16 +19,13 @@ public class Day2Test {
     void testPartOne() {
         Day2 Day2 = new Day2();
 
-        var obbvb = Day2.parse("obbvb");
-        var roygbv = Day2.parse("roygbv");
-        var vbgyor = Day2.parse("vbgyor");
-        var vvvvvv = Day2.parse("vvvvvv");
         var test = Day2.parse("test.txt");
-        var result = Day2.part_one(roygbv);
-        int expected = 11;
+        var result = Day2.part_one(test, nl.anthyrst.Day2.PopulateLookUp("roygbv"));
+        int expected = 35;
 
         assertEquals(expected, result);
     }
+
 
     @Test
     void testPartTwo() {
